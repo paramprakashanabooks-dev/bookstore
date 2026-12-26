@@ -4,6 +4,7 @@ const jwt=require('jsonwebtoken'),bcrypt=require('bcryptjs'),{randomUUID}=requir
 const {MONGODB_URI,JWT_SECRET,ADMIN_EMAIL,ADMIN_PASSWORD,GOOGLE_CLIENT_ID,PORT=3000}=process.env;
 const missing=['MONGODB_URI','JWT_SECRET','ADMIN_EMAIL','ADMIN_PASSWORD'].filter(k=>!process.env[k]);
 if(missing.length)throw new Error('Missing settings: '+missing.join(', '));
+const app=express(),google=new OAuth2Client(GOOGLE_CLIENT_ID),adminEmail=ADMIN_EMAIL.toLowerCase();
 app.use(express.json({limit:'2mb'}),express.static(__dirname+'/public'));
 let db;
 const str=(v,max=500)=>String(v??'').trim().slice(0,max);
